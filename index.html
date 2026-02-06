@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create funny birthday card messages instantly!">
+    <meta property="og:title" content="🎂 Birthday Card Magic">
+    <meta property="og:description" content="Generate hilarious birthday messages for friends and family!">
+    <title>🎂 Birthday Card Magic</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@400;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --pink: #ff6b9d;
+            --orange: #ff9f43;
+            --yellow: #feca57;
+            --green: #5f27cd;
+            --blue: #54a0ff;
+            --purple: #9b59b6;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background Bubbles */
+        .bubbles {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .bubble {
+            position: absolute;
+            bottom: -100px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            animation: rise 10s infinite ease-in;
+        }
+
+        .bubble:nth-child(1) { width: 40px; height: 40px; left: 10%; animation-duration: 8s; }
+        .bubble:nth-child(2) { width: 20px; height: 20px; left: 20%; animation-duration: 5s; animation-delay: 1s; }
+        .bubble:nth-child(3) { width: 50px; height: 50px; left: 35%; animation-duration: 7s; animation-delay: 2s; }
+        .bubble:nth-child(4) { width: 80px; height: 80px; left: 50%; animation-duration: 11s; animation-delay: 0s; }
+        .bubble:nth-child(5) { width: 35px; height: 35px; left: 55%; animation-duration: 6s; animation-delay: 1s; }
+        .bubble:nth-child(6) { width: 45px; height: 45px; left: 65%; animation-duration: 8s; animation-delay: 3s; }
+        .bubble:nth-child(7) { width: 25px; height: 25px; left: 70%; animation-duration: 12s; animation-delay: 2s; }
+        .bubble:nth-child(8) { width: 60px; height: 60px; left: 80%; animation-duration: 7s; animation-delay: 5s; }
+        .bubble:nth-child(9) { width: 30px; height: 30px; left: 90%; animation-duration: 9s; animation-delay: 1s; }
+        .bubble:nth-child(10) { width: 55px; height: 55px; left: 5%; animation-duration: 10s; animation-delay: 4s; }
+
+        @keyframes rise {
+            0% {
+                bottom: -100px;
+                transform: translateX(0) scale(1);
+                opacity: 0.5;
+            }
+            50% {
+                opacity: 0.3;
+            }
+            100% {
+                bottom: 100vh;
+                transform: translateX(100px) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        .app-container {
+            position: relative;
+            z-index: 1;
+            padding: 30px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .logo {
+            font-family: 'Caveat', cursive;
+            font-size: 4.5rem;
+            font-weight: 700;
+            color: white;
+            text-shadow: 3px 3px 0 rgba(0,0,0,0.2);
+            animation: logoFloat 3s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        @keyframes logoFloat {
+            0%, 100% { transform: translateY(0) rotate(-2deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+        }
+
+        .tagline {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.2rem;
+            margin-top: 10px;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        .header-emojis {
+            font-size: 2.5rem;
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .header-emojis span {
+            display: inline-block;
+            animation: emojiDance 1s ease-in-out infinite;
+        }
+
+        .header-emojis span:nth-child(2) { animation-delay: 0.1s; }
+        .header-emojis span:nth-child(3) { animation-delay: 0.2s; }
+        .header-emojis span:nth-child(4) { animation-delay: 0.3s; }
+        .header-emojis span:nth-child(5) { animation-delay: 0.4s; }
+        .header-emojis span:nth-child(6) { animation-delay: 0.5s; }
+        .header-emojis span:nth-child(7) { animation-delay: 0.6s; }
+
+        @keyframes emojiDance {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-10px) scale(1.2); }
+        }
+
+        /* Main Layout */
+        .main-layout {
+            display: grid;
+            grid-template-columns: 400px 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        /* Form Card */
+        .form-card {
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            position: sticky;
+            top: 30px;
+        }
+
+        .form-title {
+            font-family: 'Caveat', cursive;
+            font-size: 2.5rem;
+            color: var(--purple);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        .input-group label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.05rem;
+        }
+
+        .input-group label .emoji {
+            font-size: 1.4rem;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 18px 20px;
+            border: 3px solid #eee;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            font-family: 'Nunito', sans-serif;
+            transition: all 0.3s ease;
+            background: #fafafa;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--pink);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(255, 107, 157, 0.2);
+            transform: scale(1.02);
+        }
+
+        .input-group input::placeholder {
+            color: #aaa;
+        }
+
+        .create-btn {
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--pink), var(--orange));
+            border: none;
+            border-radius: 15px;
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 800;
+            font-family: 'Nunito', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .create-btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .create-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 107, 157, 0.5);
+        }
+
+        .create-btn:hover::after {
+            width: 400px;
+            height: 400px;
+        }
+
+        .create-btn:active {
+            transform: translateY(-2px);
+        }
+
+        /* Card Display Area */
+        .card-area {
+            min-height: 500px;
+        }
+
+        .card-area-title {
+            font-family: 'Caveat', cursive;
+            font-size: 2.5rem;
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 0 rgba(0,0,0,0.2);
+        }
+
+        /* Birthday Card */
+        .birthday-card {
+            background: linear-gradient(145deg, #fffdf7 0%, #fff8e7 100%);
+            border-radius: 25px;
+            padding: 50px;
+            box-shadow: 
+                0 25px 80px rgba(0,0,0,0.25),
+                inset 0 0 80px rgba(255,200,100,0.1);
+            position: relative;
+            border-left: 15px solid;
+            border-image: linear-gradient(180deg, var(--pink), var(--orange), var(--yellow)) 1;
+            animation: cardSlideIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            overflow: hidden;
+        }
+
+        @keyframes cardSlideIn {
+            0% {
+                opacity: 0;
+                transform: translateX(50px) rotateY(-10deg);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0) rotateY(0);
+            }
+        }
+
+        .card-glow {
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, transparent 60%);
+            animation: glowRotate 10s linear infinite;
+            pointer-events: none;
+            opacity: 0.3;
+        }
+
+        @keyframes glowRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .fold-effect {
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 80px;
+            background: linear-gradient(90deg, rgba(0,0,0,0.06) 0%, transparent 100%);
+            pointer-events: none;
+        }
+
+        .age-bubble {
+            position: absolute;
+            top: -25px;
+            right: 40px;
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--pink), #ff8fab);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.5rem;
+            font-weight: 800;
+            box-shadow: 0 10px 40px rgba(255, 107, 157, 0.5);
+            border: 5px solid white;
+            animation: agePop 0.5s ease 0.3s both, ageWiggle 2s ease-in-out infinite 0.8s;
+            z-index: 10;
+        }
+
+        @keyframes agePop {
+            0% { transform: scale(0) rotate(-180deg); }
+            100% { transform: scale(1) rotate(0); }
+        }
+
+        @keyframes ageWiggle {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        .card-emoji-top {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 20px;
+            animation: fadeInUp 0.5s ease 0.2s both;
+        }
+
+        .card-title {
+            font-family: 'Caveat', cursive;
+            font-size: 3rem;
+            text-align: center;
+            color: var(--pink);
+            margin-bottom: 25px;
+            animation: fadeInUp 0.5s ease 0.3s both;
+        }
+
+        .card-body {
+            background: linear-gradient(135deg, rgba(255,107,157,0.08), rgba(255,159,67,0.08));
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            border: 2px dashed rgba(255,107,157,0.3);
+            animation: fadeInUp 0.5s ease 0.4s both;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-message {
+            font-size: 1.3rem;
+            line-height: 1.9;
+            color: #444;
+            text-align: center;
+        }
+
+        .card-closing {
+            font-family: 'Caveat', cursive;
+            font-size: 2rem;
+            text-align: center;
+            color: var(--orange);
+            animation: fadeInUp 0.5s ease 0.5s both;
+        }
+
+        .card-emoji-bottom {
+            text-align: center;
+            font-size: 2rem;
+            margin-top: 20px;
+            animation: fadeInUp 0.5s ease 0.6s both;
+        }
+
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Action Buttons */
+        .card-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 35px;
+            animation: fadeInUp 0.5s ease 0.7s both;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn {
+            padding: 14px 25px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            font-family: 'Nunito', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-copy {
+            background: linear-gradient(135deg, #54a0ff, #2e86de);
+            color: white;
+            box-shadow: 0 5px 20px rgba(84, 160, 255, 0.4);
+        }
+
+        .btn-copy:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(84, 160, 255, 0.5);
+        }
+
+        .btn-copy.success {
+            background: linear-gradient(135deg, #26de81, #20bf6b);
+        }
+
+        .btn-share {
+            background: linear-gradient(135deg, #26de81, #20bf6b);
+            color: white;
+            box-shadow: 0 5px 20px rgba(38, 222, 129, 0.4);
+        }
+
+        .btn-share:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(38, 222, 129, 0.5);
+        }
+
+        .btn-print {
+            background: linear-gradient(135deg, #a55eea, #8854d0);
+            color: white;
+            box-shadow: 0 5px 20px rgba(165, 94, 234, 0.4);
+        }
+
+        .btn-print:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(165, 94, 234, 0.5);
+        }
+
+        .btn-new {
+            background: linear-gradient(135deg, #fed330, #f7b731);
+            color: #333;
+            box-shadow: 0 5px 20px rgba(254, 211, 48, 0.4);
+        }
+
+        .btn-new:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(254, 211, 48, 0.5);
+        }
+
+        /* Empty State */
+        .empty-state {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 70px 50px;
+            text-align: center;
+            border: 3px dashed rgba(255,255,255,0.4);
+            animation: emptyPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes emptyPulse {
+            0%, 100% { border-color: rgba(255,255,255,0.4); }
+            50% { border-color: rgba(255,255,255,0.7); }
+        }
+
+        .empty-state .big-emoji {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            display: block;
+            animation: emptyBounce 2s ease infinite;
+        }
+
+        @keyframes emptyBounce {
+            0%, 100% { transform: scale(1) rotate(0); }
+            25% { transform: scale(1.1) rotate(-5deg); }
+            75% { transform: scale(1.1) rotate(5deg); }
+        }
+
+        .empty-state h3 {
+            color: white;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .empty-state p {
+            color: rgba(255,255,255,0.85);
+            font-size: 1.2rem;
+            line-height: 1.7;
+        }
+
+        /* Share Modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(5px);
+            z-index: 5000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            padding: 20px;
+        }
+
+        .modal-backdrop.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-box {
+            background: white;
+            border-radius: 25px;
+            padding: 40px;
+            max-width: 480px;
+            width: 100%;
+            transform: scale(0.9) translateY(20px);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .modal-backdrop.active .modal-box {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-box h3 {
+            font-family: 'Caveat', cursive;
+            font-size: 2.5rem;
+            color: var(--purple);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .share-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .share-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            padding: 20px 10px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid #eee;
+            background: white;
+            text-decoration: none;
+        }
+
+        .share-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .share-item .icon {
+            font-size: 2.5rem;
+        }
+
+        .share-item span:last-child {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .share-item.whatsapp:hover { background: #25D366; border-color: #25D366; }
+        .share-item.whatsapp:hover span:last-child { color: white; }
+
+        .share-item.telegram:hover { background: #0088cc; border-color: #0088cc; }
+        .share-item.telegram:hover span:last-child { color: white; }
+
+        .share-item.twitter:hover { background: #1DA1F2; border-color: #1DA1F2; }
+        .share-item.twitter:hover span:last-child { color: white; }
+
+        .share-item.facebook:hover { background: #4267B2; border-color: #4267B2; }
+        .share-item.facebook:hover span:last-child { color: white; }
+
+        .share-item.email:hover { background: #EA4335; border-color: #EA4335; }
+        .share-item.email:hover span:last-child { color: white; }
+
+        .share-item.link:hover { background: #6c5ce7; border-color: #6c5ce7; }
+        .share-item.link:hover span:last-child { color: white; }
+
+        .modal-close {
+            width: 100%;
+            padding: 15px;
+            background: #f0f0f0;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #666;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-family: 'Nunito', sans-serif;
+        }
+
+        .modal-close:hover {
+            background: #e0e0e0;
+        }
+
+        /* Toast */
+        .toast-container {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 6000;
+        }
+
+        .toast {
+            background: linear-gradient(135deg, #26de81, #20bf6b);
+            color: white;
+            padding: 18px 35px;
+            border-radius: 15px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .toast.visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Confetti */
+        .confetti-piece {
+            position: fixed;
+            pointer-events: none;
+            z-index: 4000;
+        }
+
+        /* Share App Button */
+        .share-app-floating {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            color: var(--purple);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .share-app-floating:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white !important;
+            }
+
+            .bubbles, .header, .form-card, .card-area-title, 
+            .card-buttons, .modal-backdrop, .toast-container,
+            .share-app-floating, .card-glow {
+                display: none !important;
+            }
+
+            .app-container {
+                padding: 0;
+            }
+
+            .main-layout {
+                display: block;
+            }
+
+            .birthday-card {
+                box-shadow: none;
+                border: 3px solid var(--pink);
+                max-width: 600px;
+                margin: 0 auto;
+                animation: none;
+            }
+
+            .birthday-card * {
+                animation: none !important;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .form-card {
+                position: static;
+            }
+
+            .logo {
+                font-size: 3rem;
+            }
+
+            .birthday-card {
+                padding: 35px 25px;
+            }
+
+            .card-title {
+                font-size: 2.2rem;
+            }
+
+            .share-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .share-app-floating {
+                top: auto;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Bubbles -->
+    <div class="bubbles">
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+    </div>
+
+    <!-- Share App Button -->
+    <button class="share-app-floating" onclick="openShareAppModal()">
+        <span>📤</span> Share App
+    </button>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="logo">🎂 Birthday Card Magic</h1>
+            <p class="tagline">CREATE HILARIOUS BIRTHDAY MESSAGES</p>
+            <div class="header-emojis">
+                <span>🎈</span>
+                <span>🎁</span>
+                <span>🎉</span>
+                <span>🥳</span>
+                <span>🎊</span>
+                <span>🍰</span>
+                <span>🎈</span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-layout">
+            <!-- Form Section -->
+            <div class="form-card">
+                <h2 class="form-title">✨ Create Your Card</h2>
+                
+                <div class="input-group">
+                    <label>
+                        <span class="emoji">👤</span>
+                        Birthday Person's Name
+                    </label>
+                    <input type="text" id="nameInput" placeholder="Enter their name...">
+                </div>
+
+                <div class="input-group">
+                    <label>
+                        <span class="emoji">🎂</span>
+                        Age They're Turning
+                    </label>
+                    <input type="number" id="ageInput" placeholder="How old?" min="1" max="150">
+                </div>
+
+                <div class="input-group">
+                    <label>
+                        <span class="emoji">🎯</span>
+                        Their Favorite Hobby
+                    </label>
+                    <input type="text" id="hobbyInput" placeholder="What do they love?">
+                </div>
+
+                <button class="create-btn" onclick="createCard()">
+                    🎉 Create Birthday Card
+                </button>
+            </div>
+
+            <!-- Card Display Area -->
+            <div class="card-area">
+                <h2 class="card-area-title">📬 Your Card</h2>
+                <div id="cardDisplay">
+                    <div class="empty-state">
+                        <span class="big-emoji">🎂</span>
+                        <h3>No Card Yet!</h3>
+                        <p>Fill out the form and click the button<br>to create a hilarious birthday message!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Share Modal -->
+    <div class="modal-backdrop" id="shareModal" onclick="closeModal(event)">
+        <div class="modal-box" onclick="event.stopPropagation()">
+            <h3>📤 Share This App</h3>
+            <div class="share-grid">
+                <a href="#" class="share-item whatsapp" onclick="shareWhatsApp()">
+                    <span class="icon">💬</span>
+                    <span>WhatsApp</span>
+                </a>
+                <a href="#" class="share-item telegram" onclick="shareTelegram()">
+                    <span class="icon">✈️</span>
+                    <span>Telegram</span>
+                </a>
+                <a href="#" class="share-item twitter" onclick="shareTwitter()">
+                    <span class="icon">🐦</span>
+                    <span>Twitter</span>
+                </a>
+                <a href="#" class="share-item facebook" onclick="shareFacebook()">
+                    <span class="icon">📘</span>
+                    <span>Facebook</span>
+                </a>
+                <a href="#" class="share-item email" onclick="shareEmail()">
+                    <span class="icon">📧</span>
+                    <span>Email</span>
+                </a>
+                <a href="#" class="share-item link" onclick="copyLink()">
+                    <span class="icon">🔗</span>
+                    <span>Copy Link</span>
+                </a>
+            </div>
+            <button class="modal-close" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast-container">
+        <div class="toast" id="toast"></div>
+    </div>
+
+    <script>
+        // Funny message templates
+        const messages = [
+            (n, a, h) => `Happy Birthday, ${n}! 🎉 You're ${a} now, which means you've been ${h.toLowerCase()} for way too long to still be this bad at it! Just kidding... maybe. 😜`,
+            (n, a, h) => `Dear ${n}, welcome to ${a}! Your love for ${h.toLowerCase()} has officially gone from "cute hobby" to "concerning obsession." We support you anyway! 🎈`,
+            (n, a, h) => `${n} is ${a}! 🎂 Fun fact: People who enjoy ${h.toLowerCase()} tend to live longer. So you'll have plenty more years to bore us with it!`,
+            (n, a, h) => `Happy ${a}th Birthday, ${n}! 🥳 May your ${h.toLowerCase()} skills improve faster than your joints deteriorate. It's a race!`,
+            (n, a, h) => `Congrats on turning ${a}, ${n}! 🎁 At this age, most people reflect on their achievements. You... well, you have ${h.toLowerCase()}. That counts, right?`,
+            (n, a, h) => `${n}, you beautiful ${a}-year-old! 🌟 Your dedication to ${h.toLowerCase()} is inspiring... to people who need examples of questionable priorities!`,
+            (n, a, h) => `${a} candles for ${n}! 🍰 That's ${a} years of ${h.toLowerCase()} and still no professional contract. But hey, there's always next year!`,
+            (n, a, h) => `Happy Birthday ${n}! 🎊 At ${a}, you've earned the right to do more ${h.toLowerCase()}. Your family's patience? Still loading...`,
+            (n, a, h) => `${a} looks AMAZING on you, ${n}! 💫 Almost as amazing as you look when you're deep into ${h.toLowerCase()} and ignoring everyone!`,
+            (n, a, h) => `Dear ${n}, ${a} is when life really begins! Just kidding, it began years ago but you were too busy with ${h.toLowerCase()} to notice. Happy Birthday! 🎉`,
+            (n, a, h) => `BREAKING NEWS: ${n} turns ${a}! 📰 Experts predict another year of excessive ${h.toLowerCase()} and zero regrets. We stan!`,
+            (n, a, h) => `Happy ${a}th lap around the sun, ${n}! ☀️ You've spent approximately ${Math.round(a * 365 * 0.1)} days on ${h.toLowerCase()}. Worth it? Absolutely!`,
+            (n, a, h) => `${n}! ${a} years old! 🎮 Achievement unlocked: Talking about ${h.toLowerCase()} for hours without anyone asking. Legendary status!`,
+            (n, a, h) => `To ${n} on their ${a}th birthday: 🌈 May your ${h.toLowerCase()} bring you joy, your cake bring you sugar, and your friends bring you patience!`,
+            (n, a, h) => `Roses are red, ${n} is ${a}, their love for ${h.toLowerCase()}, will never fade away! 🌹 Happy Birthday, you absolute legend!`,
+        ];
+
+        const decorations = ["🎈🎂🎈", "🎁✨🎁", "🌟🎉🌟", "🎊🥳🎊", "💖🍰💖", "🎀🎁🎀", "⭐💫⭐"];
+        const closings = [
+            "Have an amazing day! 🎉",
+            "Party hard! 🥳",
+            "Make it legendary! 🌟",
+            "Enjoy every moment! 💖",
+            "Cheers to you! 🎊",
+            "You deserve the best! ✨",
+            "Happy happy birthday! 🎂"
+        ];
+
+        let currentMessage = '';
+
+        function createCard() {
+            const name = document.getElementById('nameInput').value.trim();
+            const age = document.getElementById('ageInput').value;
+            const hobby = document.getElementById('hobbyInput').value.trim();
+
+            if (!name || !age || !hobby) {
+                showToast('⚠️ Please fill all fields!', '#ff6b9d');
+                shakeForm();
+                return;
+            }
+
+            const msg = messages[Math.floor(Math.random() * messages.length)](name, age, hobby);
+            const deco = decorations[Math.floor(Math.random() * decorations.length)];
+            const close = closings[Math.floor(Math.random() * closings.length)];
+            
+            currentMessage = msg;
+
+            const cardHTML = `
+                <div class="birthday-card">
+                    <div class="card-glow"></div>
+                    <div class="fold-effect"></div>
+                    <div class="age-bubble">${age}</div>
+                    <div class="card-emoji-top">${deco}</div>
+                    <h2 class="card-title">Happy Birthday, ${name}!</h2>
+                    <div class="card-body">
+                        <p class="card-message" id="messageText">${msg}</p>
+                    </div>
+                    <p class="card-closing">${close}</p>
+                    <div class="card-emoji-bottom">🎈🎁🎂🎁🎈</div>
+                    <div class="card-buttons">
+                        <button class="btn btn-copy" id="copyBtn" onclick="copyMessage()">
+                            📋 Copy
+                        </button>
+                        <button class="btn btn-share" onclick="shareMessageDirect()">
+                            📤 Share
+                        </button>
+                        <button class="btn btn-print" onclick="window.print()">
+                            🖨️ Print
+                        </button>
+                        <button class="btn btn-new" onclick="createCard()">
+                            🔄 New
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('cardDisplay').innerHTML = cardHTML;
+            launchConfetti();
+        }
+
+        function shakeForm() {
+            const form = document.querySelector('.form-card');
+            form.style.animation = 'none';
+            form.offsetHeight;
+            form.style.animation = 'shake 0.5s ease';
+        }
+
+        // Add shake animation dynamically
+        const shakeStyle = document.createElement('style');
+        shakeStyle.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                20% { transform: translateX(-10px); }
+                40% { transform: translateX(10px); }
+                60% { transform: translateX(-10px); }
+                80% { transform: translateX(10px); }
+            }
+        `;
+        document.head.appendChild(shakeStyle);
+
+        function copyMessage() {
+            const text = document.getElementById('messageText').textContent;
+            navigator.clipboard.writeText(text).then(() => {
+                const btn = document.getElementById('copyBtn');
+                btn.innerHTML = '✅ Copied!';
+                btn.classList.add('success');
+                showToast('✅ Copied to clipboard!');
+                setTimeout(() => {
+                    btn.innerHTML = '📋 Copy';
+                    btn.classList.remove('success');
+                }, 2000);
+            }).catch(() => {
+                // Fallback
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                showToast('✅ Copied to clipboard!');
+            });
+        }
+
+        function shareMessageDirect() {
+            const text = document.getElementById('messageText').textContent;
+            if (navigator.share) {
+                navigator.share({ title: '🎂 Birthday Message', text: text });
+            } else {
+                window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+            }
+        }
+
+        function showToast(message, color = '#26de81') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.style.background = `linear-gradient(135deg, ${color}, ${color}dd)`;
+            toast.classList.add('visible');
+            setTimeout(() => toast.classList.remove('visible'), 3000);
+        }
+
+        function launchConfetti() {
+            const emojis = ['🎉', '🎊', '✨', '🎈', '⭐', '🎁', '💖', '🥳', '🍰', '🎂'];
+            for (let i = 0; i < 60; i++) {
+                setTimeout(() => {
+                    const conf = document.createElement('div');
+                    conf.className = 'confetti-piece';
+                    conf.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    conf.style.left = Math.random() * 100 + 'vw';
+                    conf.style.top = '-30px';
+                    conf.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                    document.body.appendChild(conf);
+
+                    conf.animate([
+                        { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                        { transform: `translateY(100vh) rotate(${Math.random()*720-360}deg)`, opacity: 0 }
+                    ], {
+                        duration: Math.random() * 2000 + 2000,
+                        easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+                    }).onfinish = () => conf.remove();
+                }, i * 30);
+            }
+        }
+
+        // Share Modal Functions
+        function openShareAppModal() {
+            document.getElementById('shareModal').classList.add('active');
+        }
+
+        function closeModal(e) {
+            if (!e || e.target.id === 'shareModal') {
+                document.getElementById('shareModal').classList.remove('active');
+            }
+        }
+
+        const appUrl = window.location.href;
+        const shareText = "🎂 Create hilarious birthday card messages with this awesome app!";
+
+        function shareWhatsApp() {
+            window.open(`https://wa.me/?text=${encodeURIComponent(shareText + '\n\n' + appUrl)}`, '_blank');
+            closeModal();
+        }
+
+        function shareTelegram() {
+            window.open(`https://t.me/share/url?url=${encodeURIComponent(appUrl)}&text=${encodeURIComponent(shareText)}`, '_blank');
+            closeModal();
+        }
+
+        function shareTwitter() {
+            window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(appUrl)}`, '_blank');
+            closeModal();
+        }
+
+        function shareFacebook() {
+            window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(appUrl)}`, '_blank');
+            closeModal();
+        }
+
+        function shareEmail() {
+            window.location.href = `mailto:?subject=${encodeURIComponent('🎂 Check out this Birthday Card Generator!')}&body=${encodeURIComponent(shareText + '\n\n' + appUrl)}`;
+            closeModal();
+        }
+
+        function copyLink() {
+            navigator.clipboard.writeText(appUrl);
+            showToast('✅ Link copied!');
+            closeModal();
+        }
+
+        // Enter key support
+        document.addEventListener('keypress', e => {
+            if (e.key === 'Enter') createCard();
+        });
+
+        // Escape key closes modal
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') closeModal();
+        });
+    </script>
+</body>
+</html>
